@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nexus • Rutin taslağı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf4f7;background:radial-gradient(ellipse at 90% 0%,#163340,transparent 60%),#0a1017;font:16px/1.5 'Segoe UI',sans-serif;min-height:100vh}
+main{max-width:780px;margin:auto;padding:clamp(18px,5vw,50px) 18px}header,.row,.chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #33424e}strong{letter-spacing:5px;color:#90eedb}small,p{color:#aec1cc}
+h1{font-size:clamp(30px,6vw,44px);letter-spacing:-1.5px;margin:24px 0 0}p{margin:4px 0 20px}
+section{background:#111d27;border:1px solid #2b414b;border-radius:20px;padding:clamp(16px,4vw,30px)}
+label,legend{font-weight:600}fieldset{min-width:0;margin:18px 0;border:0;padding:0}legend{padding:0;margin-bottom:8px}
+input,textarea,button{font:inherit;color:inherit;border:1px solid #405360;background:#0c151e;border-radius:10px;padding:11px;min-width:0}
+textarea,input[type=time]{display:block;width:100%;margin-top:7px}textarea{resize:vertical}
+.chips label{position:relative;flex-grow:1;cursor:pointer}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+span{display:block;font-size:15px;font-weight:500;border:1px solid #435562;border-radius:10px;padding:10px;text-align:center}
+input:checked+span{background:#153e3c;color:#99f4e0;border-color:#66d5bc}input:focus-visible+span,button:focus-visible{outline:2px solid white;outline-offset:2px}
+.row>*{flex:1 1 145px}.row small{padding-top:16px}button{cursor:pointer;font-weight:600;background:#96edd8;color:#0a2526;border:0;margin-top:16px}
+button.secondary{color:#dce8ed;background:#273b49}button:disabled{opacity:.5;cursor:default}
+output{display:block;color:#a2f3db;margin-top:16px}details{margin-top:14px;color:#c2d6de}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}footer{font-size:14px;margin:18px 3px;color:#a4bac7}
+</style>
+<main><header><strong>◈ NEXUS</strong><small>Çevrimdışı · Taslak</small></header>
+<h1>Rutin tasarla</h1><p>Ne zaman, hangi kaynaklardan, nasıl bir özet almak istersin?</p>
+<section>
+<label for="goal">Özetin amacı</label>
+<textarea id="goal" rows="3" maxlength="500" placeholder="Örneğin, ilk toplantımı ve hazırlamam gereken belgeleri özetle."></textarea>
+<fieldset><legend>Kaynaklar</legend><div class="chips" id="sources"></div></fieldset>
+<fieldset><legend>Günler</legend><div class="chips" id="days"></div></fieldset>
+<div class="row"><label>Saat<input id="time" type="time" value="09:00"></label><small>Türkiye saati<br>Yalnızca sana özel özet</small></div>
+<div class="row"><button id="check" class="secondary">Taslağı denetle</button><button id="save" disabled>JSON olarak indir</button></div>
+<output id="status" aria-live="polite">Henüz etkin bir rutin yok.</output>
+<details><summary>Taslak verisini göster</summary><pre id="out"></pre></details>
+</section>
+<footer>Bu dosya hesaplarına bağlanmaz. Denetim, seçtiğin gün ve saati örnek bir haftada sınar. İndirdiğin taslak kapalıdır. Sayfayı kapatırsan indirmediğin değişiklikler kaybolur.</footer>
+</main>
+<script>
+// Nexus 0.1 • Ağa, saate, diske veya hesaba kendiliğinden erişmez.
+(function(root) {
+  "use strict";
+  const sources = ["calendar", "mail", "github", "notes"];
+  function validate(r) {
+    if (!r || r.version !== 1 || typeof r.enabled !== "boolean" ||
+        typeof r.id !== "string" || !/^[a-z0-9-]{1,64}$/.test(r.id) ||
+        typeof r.goal !== "string" || !r.goal.trim() || r.goal.length > 500 ||
+        r.action !== "private_summary" || r.recipient !== "self")
+      throw Error("Rutin kimliği, amacı veya işlem türü geçersiz.");
+    if (!Array.isArray(r.sources) || !r.sources.length ||
+        !r.sources.every(x => sources.includes(x)) || new Set(r.sources).size !== r.sources.length)
+      throw Error("Geçerli bir kaynak seçin.");
+    if (!Array.isArray(r.days) || !r.days.length ||
+        !r.days.every(x => Number.isInteger(x) && x >= 1 && x <= 7) ||
+        typeof r.time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))
+      throw Error("Gün ve saat seçin.");
+    if (typeof r.timezone !== "string" || !r.timezone.trim()) throw Error("Saat dilimi eksik.");
+    new Intl.DateTimeFormat("en", {timeZone:r.timezone});
+    return r;
+  }
+  function plan(r, date) {
+    validate(r);
+    if (!r.enabled) return {state:"disabled"};
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone:r.timezone, year:"numeric",month:"2-digit",day:"2-digit",
+      hour:"2-digit", minute:"2-digit",hourCycle:"h23"
+    }).formatToParts(date);
+    const v = Object.fromEntries(parts.map(p => [p.type,p.value]));
+    const day = new Date(Date.UTC(+v.year, +v.month-1, +v.day)).getUTCDay() || 7;
+    if (!r.days.includes(day) || v.hour+":"+v.minute !== r.time) return {state:"waiting"};
+    return {state:"due",key:[r.id,v.year,v.month,v.day,r.time].join("/")};
+  }
+  // Host supplies trusted, scoped callbacks. No credentials belong in the routine.
+  async function run(r, date, host) {
+    const item = plan(r,date);
+    if (item.state !== "due") return item;
+    const request = Object.freeze({id:r.id, goal:r.goal, sources:Object.freeze([...r.sources]),
+      action:r.action,recipient:r.recipient,timezone:r.timezone,days:Object.freeze([...r.days]),time:r.time});
+    if (!host || typeof host.authorize !== "function" || await host.authorize(request) !== true)
+      return {state:"blocked"};
+    if (typeof host.claim !== "function" || typeof host.summarize !== "function" ||
+        typeof host.deliverToSelf !== "function") return {state:"unconfigured"};
+    if (await host.claim(item.key) !== true) return {state:"duplicate"};
+    const missing = [], records = {};
+    for (const name of request.sources) {
+      try {
+        const value = await host.read[name]();
+        if (value == null) throw Error();
+        records[name] = value;
+      } catch { missing.push(name); }
+    }
+    if (missing.length === request.sources.length) return {state:"unavailable",missing};
+    let result;
+    try {
+      result = await host.summarize({goal:request.goal,records,missing:[...missing]});
+      if (typeof result !== "string" || !result.trim()) throw Error();
+    } catch { return {state:"summary_failed",missing}; }
+    const names = {calendar:"Takvim",mail:"E-posta",github:"GitHub",notes:"Notlar"};
+    const notice = missing.length ? "Erişilemeyen kaynaklar — "+missing.map(x=>names[x]).join(", ")+".\n" : "";
+    try {
+      if (await host.deliverToSelf(notice+result,item.key) === true)
+        return {state:missing.length?"partial":"delivered",missing};
+    } catch { /* Do not retry an ambiguous delivery. */ }
+    return {state:"unconfirmed",missing};
+  }
+  const api = Object.freeze({validate,plan,run});
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.NexusRoutines = api;
+})(globalThis);
+
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const names=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+function chips(id,items){
+  for(const [value,title] of items){
+    const label=document.createElement('label'), input=document.createElement('input'), span=document.createElement('span');
+    input.type='checkbox'; input.value=value; span.textContent=title;
+    label.append(input,span);el(id).append(label);
+  }
+}
+chips('sources',[['calendar','Takvim'],['mail','E-posta'],['github','GitHub'],['notes','Notlar']]);
+chips('days',names.map((s,i)=>[i+1,s]));
+const selected=id=>Array.from(el(id).querySelectorAll('input:checked'),x=>x.value);
+const identifier='nexus-'+Date.now().toString(36);
+function reset(){el('save').disabled=true;el('out').textContent='';el('status').textContent='Kaydetmeden önce taslağı denetle.'}
+document.addEventListener('input',reset);
+el('check').onclick=()=>{
+  reset();
+  try {
+    const goal=el('goal').value.trim();
+    if(!goal) throw Error('Özetin amacını yazın.');
+    const r={version:1,id:identifier,enabled:false,goal,timezone:'Europe/Istanbul',time:el('time').value,
+      days:selected('days').map(Number),sources:selected('sources'),action:'private_summary',recipient:'self'};
+    NexusRoutines.validate(r);
+    const tested=names.filter((n,i)=>NexusRoutines.plan({...r,enabled:true},new Date('2026-01-'+String(i+5).padStart(2,'0')+'T'+r.time+':00+03:00')).state==='due');
+    if(tested.length!==r.days.length) throw Error('Saat denetimi başarısız.');
+    el('out').textContent=JSON.stringify([r],null,2);
+    el('status').textContent='Denetim başarılı · '+tested.join(', ')+' · '+r.time+' · Zamanlama kapalı.';
+    el('save').disabled=false;
+  }catch(e){el('status').textContent=e.message}
+};
+el('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([el('out').textContent],{type:'application/json'}));
+  a.download=identifier+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+</script></html>

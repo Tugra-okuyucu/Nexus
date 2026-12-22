@@ -32,3 +32,10 @@ Thumbs.db
 # No accidental additions of arbitrary files to the memory directory.
 /memory/*
 !/memory/README.md
+!/memory/USER.md
+!/memory/PREFERENCES.md
+!/memory/GOALS.md
+!/memory/PROJECTS.md
+!/memory/DECISIONS.md
+!/memory/CONTEXT.md
+!/memory/MEMORY.md

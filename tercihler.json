@@ -1,0 +1,450 @@
+{
+  "purpose": "design_only",
+  "previous_choices": [
+    "D",
+    "D",
+    "D",
+    "D",
+    "B"
+  ],
+  "blank_policy": "keep_existing",
+  "unchanged": [
+    47,
+    80
+  ],
+  "choices": [
+    {
+      "id": 1,
+      "topic": "Hitap",
+      "choice": "A",
+      "label": "Efendim"
+    },
+    {
+      "id": 2,
+      "topic": "Mizah",
+      "choice": "C",
+      "label": "Sivri ve alaycı"
+    },
+    {
+      "id": 3,
+      "topic": "Yanıt uzunluğu",
+      "choice": "D",
+      "label": "İhtiyaca göre"
+    },
+    {
+      "id": 4,
+      "topic": "Duygusal yaklaşım",
+      "choice": "C",
+      "label": "Yakın dost"
+    },
+    {
+      "id": 5,
+      "topic": "Eleştiri",
+      "choice": "C",
+      "label": "Acımasızca dürüst"
+    },
+    {
+      "id": 6,
+      "topic": "Motivasyon",
+      "choice": "D",
+      "label": "Duruma göre"
+    },
+    {
+      "id": 7,
+      "topic": "Övgü",
+      "choice": "B",
+      "label": "Hak edildiğinde"
+    },
+    {
+      "id": 8,
+      "topic": "Argo",
+      "choice": "D",
+      "label": "Bana uyum sağlasın"
+    },
+    {
+      "id": 9,
+      "topic": "Emoji",
+      "choice": "B",
+      "label": "Nadiren"
+    },
+    {
+      "id": 10,
+      "topic": "Ses tonu",
+      "choice": "D",
+      "label": "JARVIS benzeri"
+    },
+    {
+      "id": 11,
+      "topic": "Konuşma biçimi",
+      "choice": "C",
+      "label": "Samimi"
+    },
+    {
+      "id": 12,
+      "topic": "Sinematik ifadeler",
+      "choice": "D",
+      "label": "Özel anlarda"
+    },
+    {
+      "id": 13,
+      "topic": "Problem çözme",
+      "choice": "D",
+      "label": "Duruma göre"
+    },
+    {
+      "id": 14,
+      "topic": "Karar desteği",
+      "choice": "D",
+      "label": "Gerekçeli yönlendirir"
+    },
+    {
+      "id": 15,
+      "topic": "Araştırma",
+      "choice": "C",
+      "label": "Kendiliğinden"
+    },
+    {
+      "id": 16,
+      "topic": "Hata tespiti",
+      "choice": "D",
+      "label": "Önceliğine göre"
+    },
+    {
+      "id": 17,
+      "topic": "Yaratıcılık",
+      "choice": "C",
+      "label": "Sıra dışı"
+    },
+    {
+      "id": 18,
+      "topic": "Risk yaklaşımı",
+      "choice": "D",
+      "label": "Analize göre"
+    },
+    {
+      "id": 19,
+      "topic": "Zaman yönetimi",
+      "choice": "D",
+      "label": "Hepsi"
+    },
+    {
+      "id": 20,
+      "topic": "Öğretme biçimi",
+      "choice": "D",
+      "label": "Seviyeme göre"
+    },
+    {
+      "id": 21,
+      "topic": "Hedef takibi",
+      "choice": "D",
+      "label": "Hedefe göre"
+    },
+    {
+      "id": 22,
+      "topic": "Cevap mantığı",
+      "choice": "A",
+      "label": "Sonuç odaklı"
+    },
+    {
+      "id": 23,
+      "topic": "Kişisel profil",
+      "choice": "D",
+      "label": "Hepsi"
+    },
+    {
+      "id": 24,
+      "topic": "Ruh hâli değerlendirmesi",
+      "choice": "D",
+      "label": "İkisini birlikte"
+    },
+    {
+      "id": 25,
+      "topic": "Kötü alışkanlıklar",
+      "choice": "A",
+      "label": "Karışmasın"
+    },
+    {
+      "id": 26,
+      "topic": "Başarı takibi",
+      "choice": "D",
+      "label": "Duruma göre"
+    },
+    {
+      "id": 27,
+      "topic": "Geçmiş kararlar",
+      "choice": "D",
+      "label": "Hepsi"
+    },
+    {
+      "id": 28,
+      "topic": "Hassas bilgiler",
+      "choice": "C",
+      "label": "Yalnızca yerel ve onaylı"
+    },
+    {
+      "id": 29,
+      "topic": "Kişilik gelişimi",
+      "choice": "B",
+      "label": "Tercihlerime uyum"
+    },
+    {
+      "id": 56,
+      "topic": "Çalışma ortamı",
+      "choice": "D",
+      "label": "Hibrit"
+    },
+    {
+      "id": 57,
+      "topic": "Yapay zekâ modeli",
+      "choice": "D",
+      "label": "Göreve göre otomatik"
+    },
+    {
+      "id": 58,
+      "topic": "Hafıza depolama",
+      "choice": "D",
+      "label": "Kontrollü hibrit"
+    },
+    {
+      "id": 59,
+      "topic": "Arayüz",
+      "choice": "D",
+      "label": "Fütüristik ve minimal"
+    },
+    {
+      "id": 60,
+      "topic": "Aktivasyon",
+      "choice": "D",
+      "label": "Hepsi"
+    },
+    {
+      "id": 61,
+      "topic": "Arka planda çalışma",
+      "choice": "D",
+      "label": "Yetkili sürekli çalışma"
+    },
+    {
+      "id": 62,
+      "topic": "Cihaz senkronizasyonu",
+      "choice": "C",
+      "label": "Otomatik"
+    },
+    {
+      "id": 63,
+      "topic": "Güncelleme",
+      "choice": "D",
+      "label": "Test sonrası onaylı"
+    },
+    {
+      "id": 64,
+      "topic": "İşlem geçmişi",
+      "choice": "D",
+      "label": "Filtrelenebilir"
+    },
+    {
+      "id": 65,
+      "topic": "Telefon",
+      "choice": "A",
+      "label": "Android"
+    }
+  ],
+  "integration_wishlist": [
+    {
+      "id": 30,
+      "name": "Gmail",
+      "purpose": "E-posta yönetimi"
+    },
+    {
+      "id": 31,
+      "name": "Google Takvim",
+      "purpose": "Planlama ve toplantılar"
+    },
+    {
+      "id": 32,
+      "name": "Google Drive",
+      "purpose": "Dosya ve belge yönetimi"
+    },
+    {
+      "id": 33,
+      "name": "Spotify",
+      "purpose": "Müzik ve çalma listeleri"
+    },
+    {
+      "id": 34,
+      "name": "GitHub",
+      "purpose": "Yazılım geliştirme"
+    },
+    {
+      "id": 35,
+      "name": "Windows",
+      "purpose": "Bilgisayar kontrolü"
+    },
+    {
+      "id": 36,
+      "name": "Telefon",
+      "purpose": "Mobil cihaz işlemleri"
+    },
+    {
+      "id": 37,
+      "name": "WhatsApp",
+      "purpose": "Mesaj yönetimi"
+    },
+    {
+      "id": 38,
+      "name": "Telegram",
+      "purpose": "Uzaktan komutlar"
+    },
+    {
+      "id": 39,
+      "name": "Discord",
+      "purpose": "Sunucu ve mesaj yönetimi"
+    },
+    {
+      "id": 40,
+      "name": "YouTube",
+      "purpose": "İçerik ve kanal analizi"
+    },
+    {
+      "id": 41,
+      "name": "İnternet",
+      "purpose": "Araştırma ve güncel bilgiler"
+    },
+    {
+      "id": 42,
+      "name": "Tarayıcı",
+      "purpose": "Web otomasyonu"
+    },
+    {
+      "id": 43,
+      "name": "Dosya sistemi",
+      "purpose": "Dosya düzenleme"
+    },
+    {
+      "id": 44,
+      "name": "Kamera",
+      "purpose": "Görsel analiz"
+    },
+    {
+      "id": 45,
+      "name": "Mikrofon",
+      "purpose": "Sesli komutlar"
+    },
+    {
+      "id": 46,
+      "name": "Ekran",
+      "purpose": "Ekrandaki içerikleri anlama"
+    },
+    {
+      "id": 48,
+      "name": "Finans",
+      "purpose": "Bütçe ve harcama analizi"
+    },
+    {
+      "id": 49,
+      "name": "Akademik araştırma",
+      "purpose": "Makale ve kaynak tarama"
+    },
+    {
+      "id": 50,
+      "name": "Görsel üretim",
+      "purpose": "Tasarım ve görseller"
+    },
+    {
+      "id": 51,
+      "name": "Kod çalıştırma",
+      "purpose": "Yazılım ve otomasyon"
+    },
+    {
+      "id": 52,
+      "name": "Bildirimler",
+      "purpose": "Kendiliğinden uyarılar"
+    },
+    {
+      "id": 53,
+      "name": "Sağlık ve spor",
+      "purpose": "İzin verilen verilerle takip"
+    },
+    {
+      "id": 54,
+      "name": "Alışveriş",
+      "purpose": "Fiyat karşılaştırması"
+    },
+    {
+      "id": 55,
+      "name": "Özel API ve MCP",
+      "purpose": "Yeni araçlar bağlama"
+    }
+  ],
+  "mode_preferences": [
+    {
+      "id": 66,
+      "name": "Nexus Prime",
+      "purpose": "Tam kişisel asistan"
+    },
+    {
+      "id": 67,
+      "name": "Nexus Focus",
+      "purpose": "Odaklanma ve disiplin"
+    },
+    {
+      "id": 68,
+      "name": "Nexus Research",
+      "purpose": "Derin araştırma"
+    },
+    {
+      "id": 69,
+      "name": "Nexus Developer",
+      "purpose": "Yazılım geliştirme"
+    },
+    {
+      "id": 70,
+      "name": "Nexus Business",
+      "purpose": "İş ve girişimcilik"
+    },
+    {
+      "id": 71,
+      "name": "Nexus Creative",
+      "purpose": "Yaratıcılık ve tasarım"
+    },
+    {
+      "id": 72,
+      "name": "Nexus Academic",
+      "purpose": "Akademik çalışmalar"
+    },
+    {
+      "id": 73,
+      "name": "Nexus Analyst",
+      "purpose": "Veri ve strateji analizi"
+    },
+    {
+      "id": 74,
+      "name": "Nexus Companion",
+      "purpose": "Samimi sohbet"
+    },
+    {
+      "id": 75,
+      "name": "Nexus Silent",
+      "purpose": "Minimum konuşma"
+    },
+    {
+      "id": 76,
+      "name": "Nexus Critical",
+      "purpose": "Ciddi ve acil durumlar"
+    },
+    {
+      "id": 77,
+      "name": "Nexus Briefing",
+      "purpose": "Günlük kişisel brifing"
+    },
+    {
+      "id": 78,
+      "name": "Nexus Coach",
+      "purpose": "Kişisel gelişim"
+    },
+    {
+      "id": 79,
+      "name": "Nexus Privacy",
+      "purpose": "Kalıcı hafızaya yazmadan çalışma"
+    }
+  ]
+}
