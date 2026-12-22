@@ -1,0 +1,34 @@
+# Local state, authentication and recovery copies
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.token
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.db*
+*.sqlite*
+*.tmp
+*.bak
+*.zip
+*.local.*
+/local/
+/private/
+/vault/
+/backups/
+/exports/
+/transcripts/
+/.nexus/
+/.nexus-*/
+/config.local.json
+# No accidental additions of arbitrary files to the memory directory.
+/memory/*
+!/memory/README.md
